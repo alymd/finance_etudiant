@@ -38,6 +38,10 @@ public class FinanceApplication {
                 admin.setEmail("admin@gmail.com");
                 admin.setMotDePasse(passwordEncoder.encode("123456"));
                 admin.setRole("ADMIN");
+                // Compte admin pré-créé : pas de processus d'inscription par email,
+                // donc on le marque directement comme vérifié pour ne pas le
+                // bloquer derrière la vérification OTP.
+                admin.setVerified(true);
                 utilisateurRepository.save(admin);
                 System.out.println("✅ Compte administrateur créé : admin@gmail.com / 123456");
             } else {

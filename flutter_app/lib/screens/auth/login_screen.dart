@@ -8,6 +8,7 @@ import '../../utils/constants.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 import '../home_screen.dart';
+import 'otp_verification_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -44,6 +45,22 @@ class _LoginScreenState extends State<LoginScreen> {
     if (success) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const HomeScreen()),
+      );
+    } else if (authProvider.requiresVerification && authProvider.pendingEmail != null) {
+      // Compte existant mais pas encore vérifié : on renvoie vers l'OTP
+      // plutôt que de laisser l'utilisateur bloqué sur un message d'erreur.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(authProvider.erreur ?? 'Veuillez vérifier votre adresse email avant de vous connecter.'),
+          backgroundColor: AppColors.warning,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      );
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => OtpVerificationScreen(email: authProvider.pendingEmail!),
+        ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
