@@ -1,0 +1,9 @@
+backend/target/
+**/target/
+.idea/
+*.iml
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+.packages
